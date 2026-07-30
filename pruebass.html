@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubí.Shops - Boutique de Moda</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FAF3E0;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .pop-in {
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* Floating / Rotating animation for Logo */
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(3deg); }
+        }
+        .animate-logo-float {
+            animation: subtleFloat 3s ease-in-out infinite;
+        }
+        /* Moving Marquee / Pulse animations */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(216, 44, 44, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(216, 44, 44, 0.8); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes shimmerGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .bg-shimmer {
+            background: linear-gradient(-45deg, #D82C2C, #9B1B1B, #E65C00, #D82C2C);
+            background-size: 300% 300%;
+            animation: shimmerGradient 6s ease infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF3E0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5C3A6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D82C2C;
+        }
+        .carousel-item {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#FAF3E0] text-stone-800 min-h-screen flex flex-col antialiased selection:bg-[#D82C2C] selection:text-white">
+
+    <header class="sticky top-0 z-40 bg-[#FAF3E0]/95 backdrop-blur-md border-b border-stone-300/80 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between gap-2 md:gap-4">
+                
+                <!-- Brand Logo & Mobile Menu Toggle -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="showHomeCategories()" class="lg:hidden text-stone-700 hover:text-[#D82C2C] p-2 rounded-lg bg-stone-100 border border-stone-200" aria-label="Inicio">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    
+                    <a href="#" onclick="showHomeCategories(); return false;" class="flex items-center space-x-3 group">
+                        <!-- Custom Brand Logo with Gem Fallback -->
+                        <div class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center shadow-lg shadow-rose-900/30 group-hover:scale-110 animate-logo-float transition-all bg-[#D82C2C]">
+                            <img src="./logorubi.jpg" alt="Rubí Shops" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
+                            <div class="hidden text-white items-center justify-center w-full h-full">
+                                <i class="fa-solid fa-gem text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="font-serif-title font-extrabold text-xl md:text-2xl text-stone-900 tracking-tight block leading-none">Rubí<span class="text-[#D82C2C]">.</span>Shops</span>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-600 font-semibold block mt-0.5">
+                                Radiante <span class="relative inline-block underline decoration-[#D82C2C] decoration-2 underline-offset-2 font-bold text-stone-900">como tú</span>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="flex-1 max-w-md mx-2">
+                    <div class="relative">
+                        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Buscar vestidos, tops, trajes de baño..." class="w-full bg-white border border-stone-300 text-stone-800 text-xs md:text-sm rounded-full pl-9 pr-10 py-2 focus:outline-none focus:border-[#D82C2C] focus:ring-2 focus:ring-[#D82C2C]/30 shadow-inner transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-stone-400 text-xs md:text-sm"></i>
+                        <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3 top-2 text-stone-400 hover:text-stone-700 text-xs">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <!-- Google Maps Button -->
+                    <a href="https://maps.google.com/?cid=471366472406147260" target="_blank" class="hidden sm:flex items-center space-x-1.5 text-xs text-[#D82C2C] bg-rose-100/90 hover:bg-rose-200 px-3 py-1.5 rounded-full border border-rose-300 shadow-xs transition-all" title="Ver ubicación en Google Maps">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span class="font-bold text-stone-800">Gran Bazar</span>
+                    </a>
+
+                    <!-- Cart Icon Button -->
+                    <button onclick="toggleCartDrawer()" class="relative p-2 text-stone-800 hover:text-[#D82C2C] transition-colors rounded-full hover:bg-rose-100/80" title="Ver Bolsa de Compras">
+                        <i class="fa-solid fa-bag-shopping text-2xl text-[#D82C2C]"></i>
+                        <span id="cartBadge" class="absolute -top-1 -right-1 bg-[#D82C2C] text-white text-[10px] font-extrabold rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#FAF3E0] shadow">0</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <nav class="bg-stone-900 text-stone-200 border-t border-stone-800 text-xs font-medium overflow-x-auto no-scrollbar">
+            <div class="max-w-7xl mx-auto px-4 flex space-x-1 md:space-x-2 py-2 whitespace-nowrap">
+                <button onclick="showHomeCategories()" id="tab-home" class="nav-tab px-3.5 py-1.5 rounded-lg bg-[#D82C2C] text-white font-bold transition-all shadow-xs">
+                    <span>INICIO (CATEGORÍAS)</span>
+                </button>
+                <button onclick="selectCategory('gala')" id="tab-gala" class="nav-tab px-3.5 py-1.5 rounded-lg hover:bg-stone-800 text-stone-300 hover:text-white transition-all">
+                    <span>Vestidos de Gala</span>
+                </button>
+                <button onclick="selectCategory('casual-tops-jeans')" id="tab-casual-tops-jeans" class="nav-tab px-3.5 py-1.5 rounded-lg hover:bg-stone-800 text-stone-300 hover:text-white transition-all">
+                    <span>Casual, Tops & Jeans</span>
+                </button>
+                <button onclick="selectCategory('kids')" id="tab-kids" class="nav-tab px-3.5 py-1.5 rounded-lg hover:bg-stone-800 text-stone-300 hover:text-white transition-all">
+                    <span>Niñas</span>
+                </button>
+                <button onclick="selectCategory('trajedebaños')" id="tab-trajedebaños" class="nav-tab px-3.5 py-1.5 rounded-lg hover:bg-stone-800 text-stone-300 hover:text-white transition-all">
+                    <span>Trajes de Baño</span>
+                </button>
+                <button onclick="selectCategory('accesorios')" id="tab-accesorios" class="nav-tab px-3.5 py-1.5 rounded-lg hover:bg-stone-800 text-stone-300 hover:text-white transition-all">
+                    <span>Bolsos & Joyas</span>
+                </button>
+                <button onclick="selectCategory('ofertas')" id="tab-ofertas" class="nav-tab px-3.5 py-1.5 rounded-lg hover:bg-stone-800 text-amber-300 hover:text-amber-200 font-bold transition-all">
+                    <span>OFERTAS ESPECIALES</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <!-- SIDEBAR: STORE INFO, ANIMATED LOGO, ASSISTANCE & LOCATION -->
+        <aside class="lg:col-span-1 space-y-5">
+            
+            <!-- Store Logo Card -->
+            <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-sm text-center relative overflow-hidden group">
+                <div class="w-16 h-16 mx-auto rounded-full bg-[#D82C2C] overflow-hidden flex items-center justify-center text-white shadow-md shadow-rose-900/20 mb-3 animate-logo-float">
+                    <img src="./logorubi.jpg" alt="Rubí Shops Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
+                    <div class="hidden text-white items-center justify-center w-full h-full">
+                        <i class="fa-solid fa-gem text-3xl"></i>
+                    </div>
+                </div>
+                <h3 class="font-serif-title font-bold text-xl text-stone-900">Rubí<span class="text-[#D82C2C]">.</span>Shops</h3>
+                <p class="text-xs text-stone-500 font-medium">Boutique de Moda Femenina</p>
+                <p class="text-[11px] font-bold text-[#D82C2C] mt-1 uppercase tracking-wider">
+                    Radiante <span class="underline decoration-[#D82C2C]">como tú</span>
+                </p>
+            </div>
+
+            <div class="bg-shimmer text-white p-5 rounded-2xl shadow-md border border-rose-800 text-center relative overflow-hidden">
+                <span class="bg-amber-300 text-stone-900 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">EVENTO ESPECIAL</span>
+                <h4 class="font-serif-title font-bold text-lg text-white mt-1">Aniversario Rubí.Shops</h4>
+                <p class="text-xs text-amber-100 mt-0.5">Gran Venta Aniversario & Descuentos</p>
+                
+                <div class="grid grid-cols-4 gap-1.5 mt-3 text-stone-900 font-bold text-center">
+                    <div class="bg-white/95 rounded-lg py-1.5 shadow">
+                        <span id="timer-days" class="block text-base leading-none text-[#D82C2C]">12</span>
+                        <span class="text-[8px] uppercase text-stone-600 block">Días</span>
+                    </div>
+                    <div class="bg-white/95 rounded-lg py-1.5 shadow">
+                        <span id="timer-hours" class="block text-base leading-none text-[#D82C2C]">08</span>
+                        <span class="text-[8px] uppercase text-stone-600 block">Horas</span>
+                    </div>
+                    <div class="bg-white/95 rounded-lg py-1.5 shadow">
+                        <span id="timer-mins" class="block text-base leading-none text-[#D82C2C]">42</span>
+                        <span class="text-[8px] uppercase text-stone-600 block">Min</span>
+                    </div>
+                    <div class="bg-white/95 rounded-lg py-1.5 shadow">
+                        <span id="timer-secs" class="block text-base leading-none text-[#D82C2C]">19</span>
+                        <span class="text-[8px] uppercase text-stone-600 block">Seg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ubicacion-seccion" class="bg-white p-4 rounded-2xl border border-stone-200/90 shadow-sm space-y-4">
+                <div class="flex items-center space-x-3 pb-3 border-b border-stone-100">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-[#D82C2C] flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-stone-900 text-sm">Tienda Física</h3>
+                        <p class="text-[11px] text-stone-500 font-medium">Maracaibo, Venezuela</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3 text-xs text-stone-600">
+                    <a href="https://maps.google.com/?cid=471366472406147260" target="_blank" class="flex items-start space-x-2 p-2 rounded-xl bg-rose-50/60 hover:bg-rose-100/80 transition-colors border border-rose-200 group">
+                        <i class="fa-solid fa-map-location-dot text-[#D82C2C] text-base mt-0.5 group-hover:scale-110 transition-transform"></i>
+                        <div>
+                            <p class="font-bold text-stone-900 group-hover:text-[#D82C2C]">C.C. Gran Bazar (Abrir Google Maps)</p>
+                            <p class="text-[11px] text-stone-600">Nivel Feria, subiendo las escaleras eléctricas a mano derecha, Local 995.</p>
+                        </div>
+                    </a>
+
+                    <div class="flex items-start space-x-2">
+                        <i class="fa-solid fa-clock text-[#D82C2C] mt-0.5"></i>
+                        <p><strong class="text-stone-800">Horario:</strong> Lunes a Sábado de 9:00 AM a 6:00 PM</p>
+                    </div>
+
+                    <div class="flex items-start space-x-2">
+                        <i class="fa-solid fa-truck-fast text-[#D82C2C] mt-0.5"></i>
+                        <p><strong class="text-stone-800">Envíos Nacionales:</strong> MRW, Tealca y Zoom cobro en destino.</p>
+                    </div>
+                </div>
+
+                <div class="pt-1 space-y-2">
+                    <a href="https://maps.google.com/?cid=471366472406147260" target="_blank" class="w-full py-2.5 px-3 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 transition-colors shadow">
+                        <i class="fa-solid fa-location-dot text-sm"></i>
+                        <span>Ver en Google Maps</span>
+                    </a>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://wa.me/584246295209?text=Hola%20Rub%C3%AD.Shops,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20ubicaci%C3%B3n" target="_blank" class="py-2.5 px-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors shadow">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://instagram.com/Rubi.Shops" target="_blank" class="py-2.5 px-2 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors shadow">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Síguenos</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <section class="lg:col-span-3 space-y-8">
+
+            <div id="categoriesHomeView" class="space-y-8">
+                
+                <!-- CAROUSEL CONTAINER -->
+                <div class="bg-gradient-to-r from-stone-900 via-rose-950 to-stone-900 text-white rounded-3xl shadow-xl border border-rose-900 relative overflow-hidden" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
+                    
+                    <div class="p-4 md:p-6 pb-2 border-b border-rose-900/50 flex items-center justify-between">
+                        <div>
+                            <span class="bg-[#D82C2C] text-white font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+                                Destacados por Categoría
+                            </span>
+                            <h2 class="font-serif-title font-extrabold text-xl md:text-3xl text-white tracking-tight mt-1">
+                                Colección Exclusiva 2026
+                            </h2>
+                        </div>
+                        
+                        <!-- Carousel Nav Buttons -->
+                        <div class="flex items-center space-x-2">
+                            <button onclick="prevSlide()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#D82C2C] text-white flex items-center justify-center transition-colors border border-white/20" title="Anterior">
+                                <i class="fa-solid fa-chevron-left text-sm"></i>
+                            </button>
+                            <button onclick="nextSlide()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#D82C2C] text-white flex items-center justify-center transition-colors border border-white/20" title="Siguiente">
+                                <i class="fa-solid fa-chevron-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Slides Container -->
+                    <div id="carouselSlidesContainer" class="relative min-h-[320px] md:min-h-[300px]">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Carousel Indicators / Dots -->
+                    <div class="p-3 bg-stone-950/80 flex justify-center items-center space-x-2" id="carouselIndicators">
+                        <!-- Dots populated by JS -->
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="font-serif-title font-extrabold text-2xl md:text-3xl text-stone-900">
+                                Explora Nuestras Colecciones
+                            </h2>
+                            <p class="text-xs md:text-sm text-stone-600 mt-0.5">
+                                Haz clic en cualquier categoría para consultar todos los modelos, tallas y precios actualizados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="categoriesGridContainer">
+                        <!-- Javascript populates category cards dynamically -->
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="productCatalogueView" class="hidden space-y-6">
+                
+                <!-- Category Banner Header -->
+                <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-stone-200/80 shadow-sm">
+                    <div>
+                        <button onclick="showHomeCategories()" class="text-xs text-[#D82C2C] font-bold flex items-center space-x-1 mb-1 hover:underline">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Volver a todas las categorías</span>
+                        </button>
+                        <h2 id="currentCategoryTitle" class="font-serif-title font-bold text-xl md:text-2xl text-stone-900">Vestidos de Gala</h2>
+                        <p id="currentCategorySubtitle" class="text-xs text-stone-500">Elegancia para tus eventos inolvidables</p>
+                    </div>
+                    <span id="productCountBadge" class="bg-rose-100 text-[#D82C2C] font-extrabold text-xs px-3 py-1.5 rounded-full border border-rose-200">
+                        0 Modelos
+                    </span>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="productsGridContainer">
+                    <!-- Javascript populates product cards dynamically -->
+                </div>
+
+            </div>
+
+            <div class="bg-white p-6 md:p-8 rounded-3xl border border-stone-200/90 shadow-sm space-y-6 mt-10">
+                <div class="flex items-center space-x-3 border-b border-stone-100 pb-4">
+                    <div class="w-10 h-10 rounded-full bg-rose-100 text-[#D82C2C] flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif-title font-bold text-lg md:text-xl text-stone-900">Pasos a seguir para comprar en Rubí.Shops</h3>
+                        <p class="text-xs text-stone-500">Proceso sencillo y directo para asegurar tus prendas favoritas</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
+                    <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200/80 space-y-3 hover:border-rose-300 transition-colors">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-[#D82C2C] text-white font-extrabold text-base flex items-center justify-center shadow">1</div>
+                        <h4 class="font-bold text-sm text-stone-900">Selecciona tu Prenda</h4>
+                        <p class="text-xs text-stone-600 leading-relaxed">Elige la categoría, revisa los modelos disponibles y selecciona tu talla correspondiente.</p>
+                    </div>
+                    
+                    <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200/80 space-y-3 hover:border-rose-300 transition-colors">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-[#D82C2C] text-white font-extrabold text-base flex items-center justify-center shadow">2</div>
+                        <h4 class="font-bold text-sm text-stone-900">Añade a la Bolsa</h4>
+                        <p class="text-xs text-stone-600 leading-relaxed">Revisa tu resumen de compra en el icono de la bolsa interactiva en la parte superior derecha.</p>
+                    </div>
+
+                    <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200/80 space-y-3 hover:border-rose-300 transition-colors">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-[#D82C2C] text-white font-extrabold text-base flex items-center justify-center shadow">3</div>
+                        <h4 class="font-bold text-sm text-stone-900">Confirma en Tienda o WhatsApp</h4>
+                        <p class="text-xs text-stone-600 leading-relaxed">Envía tu pedido a nuestro WhatsApp (+58 424-6295209) o retíralo directamente en C.C. Gran Bazar.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="quickViewModal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 pop-in relative">
+            <button onclick="closeQuickView()" class="absolute top-3 right-3 bg-stone-100 text-stone-600 hover:text-stone-900 w-8 h-8 rounded-full flex items-center justify-center transition-colors z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6" id="quickViewModalContent">
+                <!-- Javascript fills modal details -->
+            </div>
+        </div>
+    </div>
+
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-xs" onclick="toggleCartDrawer()"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between border-l border-stone-200">
+            
+            <div class="p-4 bg-stone-900 text-white flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-7 h-7 rounded-full bg-[#D82C2C] flex items-center justify-center text-white">
+                        <i class="fa-solid fa-gem text-xs"></i>
+                    </div>
+                    <h3 class="font-bold text-sm">Tu Bolsa de Compras</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="text-stone-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="p-4 flex-1 overflow-y-auto space-y-3">
+                <!-- Cart items injected by JS -->
+            </div>
+
+            <div class="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-stone-600 font-medium">Total Estimado:</span>
+                    <span id="cartTotalAmount" class="font-extrabold text-xl text-[#D82C2C]">$0.00</span>
+                </div>
+                <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 shadow transition-colors">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Completar Pedido por WhatsApp</span>
+                </button>
+                <p class="text-[10px] text-center text-stone-500">Se enviará el resumen de prendas y tallas para confirmar disponibilidad en Gran Bazar (+58 424-6295209).</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-stone-900 text-stone-400 border-t border-stone-800 text-xs py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <div class="flex items-center space-x-2 mb-2">
+                    <div class="w-6 h-6 rounded-full bg-[#D82C2C] flex items-center justify-center text-white overflow-hidden">
+                        <img src="./logorubi.jpg" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover">
+                        <i class="fa-solid fa-gem text-xs hidden"></i>
+                    </div>
+                    <h4 class="font-serif-title font-bold text-white text-base">Rubí.Shops</h4>
+                </div>
+                <p class="text-stone-400 leading-relaxed">
+                    Tu boutique de confianza en Maracaibo. Moda de gala, ropa casual contemporánea, trajes de baño y accesorios.
+                </p>
+                <p class="text-amber-200 font-bold mt-2 text-[11px]">
+                    Radiante <span class="underline decoration-[#D82C2C]">como tú</span>
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-2">Ubicación y Atención</h4>
+                <a href="https://maps.google.com/?cid=471366472406147260" target="_blank" class="hover:text-amber-300 text-stone-300 font-semibold block transition-colors">
+                    <i class="fa-solid fa-location-dot text-[#D82C2C] mr-1"></i>
+                    C.C. Gran Bazar, Nivel Feria, Local 995.
+                </a>
+                <p class="mt-0.5">Maracaibo, Venezuela</p>
+                <p class="mt-2 text-stone-400">Lunes a Sábado: 9:00 AM - 6:00 PM</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-2">Contacto Directo</h4>
+                <p><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> WhatsApp: +58 424-6295209</p>
+                <p class="mt-1"><a href="https://instagram.com/Rubi.Shops" target="_blank" class="hover:text-rose-400 transition-colors"><i class="fa-brands fa-instagram text-pink-400 mr-1"></i> Instagram: @Rubi.Shops</a></p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 pt-6 mt-6 border-t border-stone-800 text-center text-[11px] text-stone-500">
+            &copy; 2026 Rubí.Shops - Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Categorías con las imágenes exactas de la carpeta
+        const categories = [
+            {
+                id: 'gala',
+                name: 'Vestidos de Gala',
+                subtitle: 'Elegancia y brillo deslumbrante para tus eventos nocturnos',
+                image: './foto-vestido-1.jpg'
+            },
+            {
+                id: 'casual-tops-jeans',
+                name: 'Casual, Tops & Jeans',
+                subtitle: 'Estilo fresco, blusas elegantes, jeans y conjuntos de diario',
+                image: './casual1.jpg'
+            },
+            {
+                id: 'kids',
+                name: 'Niñas',
+                subtitle: 'Vestidos y atuendos infantiles encantadores para eventos',
+                image: './kids1.jpg'
+            },
+            {
+                id: 'trajedebaños',
+                name: 'Trajes de Baño',
+                subtitle: 'Bikinis, enterizos y salidas de playa chic y veraniegas',
+                image: './trajebaño1.jpg'
+            },
+            {
+                id: 'accesorios',
+                name: 'Bolsos & Joyas',
+                subtitle: 'Carteras, mochilas y accesorios indispensables',
+                image: './cartera1.jpg'
+            },
+            {
+                id: 'ofertas',
+                name: 'Ofertas Especiales',
+                subtitle: 'Prendas seleccionadas con precios exclusivos de temporada',
+                image: './foto-vestido-2.jpg'
+            }
+        ];
+
+        // Productos asignados a las imágenes presentes en tu carpeta
+        const products = [
+            // GALA
+            {
+                id: 'g1',
+                category: 'gala',
+                categoryName: 'Vestidos de Gala',
+                name: 'Vestido Gala Beige Dorado',
+                price: 55.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Más Vendido',
+                image: './foto-vestido-1.jpg',
+                description: 'Vestido corto entallado en encaje dorado/beige con escote pronunciado.'
+            },
+            {
+                id: 'g2',
+                category: 'gala',
+                categoryName: 'Vestidos de Gala',
+                name: 'Vestido Negro Un Hombro',
+                price: 45.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Viral TikTok',
+                image: './foto-vestido-2.jpg',
+                description: 'Diseño elegante de manga larga y escote asimétrico un solo hombro.'
+            },
+            {
+                id: 'g3',
+                category: 'gala',
+                categoryName: 'Vestidos de Gala',
+                name: 'Vestido Noche Noche Abertura',
+                price: 50.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Popular',
+                image: './foto-vestido-3.jpg',
+                description: 'Vestido largo negro entallado con abertura lateral en la pierna.'
+            },
+
+            // CASUAL, TOPS & JEANS
+            {
+                id: 'c1',
+                category: 'casual-tops-jeans',
+                categoryName: 'Casual, Tops & Jeans',
+                name: 'Top Casual Corazones',
+                price: 18.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Tendencia',
+                image: './casual1.jpg',
+                description: 'Blusa manga larga con estampado de corazones, fresca y femenina.'
+            },
+            {
+                id: 'c2',
+                category: 'casual-tops-jeans',
+                categoryName: 'Casual, Tops & Jeans',
+                name: 'Blusa Elegante Print Blanquinegro',
+                price: 20.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: '',
+                image: './casual2.jpg',
+                description: 'Blusa con diseño geométrico moderno ideal para combinar con jeans.'
+            },
+            {
+                id: 'c3',
+                category: 'casual-tops-jeans',
+                categoryName: 'Casual, Tops & Jeans',
+                name: 'Top Manga Abullonada Fucsia',
+                price: 17.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Más Vendido',
+                image: './casual3.jpg',
+                description: 'Top en tono fucsia vibrante con escote cruzado y mangas abullonadas.'
+            },
+            {
+                id: 'c4',
+                category: 'casual-tops-jeans',
+                categoryName: 'Casual, Tops & Jeans',
+                name: 'Top Texturizado Negro',
+                price: 16.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: '',
+                image: './casual4.jpg',
+                description: 'Top ajustado en textura labrada con escote favorecedor.'
+            },
+            {
+                id: 'j1',
+                category: 'casual-tops-jeans',
+                categoryName: 'Casual, Tops & Jeans',
+                name: 'Jean Oscuro Skinny',
+                price: 25.00,
+                sizes: ['Talla 26', 'Talla 28', 'Talla 30', 'Talla 32'],
+                badge: 'Básico Chic',
+                image: './jean1.jpg',
+                description: 'Jean entallado tiro alto con horma perfecta y tela stretch.'
+            },
+            {
+                id: 'j2',
+                category: 'casual-tops-jeans',
+                categoryName: 'Casual, Tops & Jeans',
+                name: 'Jean Azul Medio Bota Recta',
+                price: 26.00,
+                sizes: ['Talla 26', 'Talla 28', 'Talla 30', 'Talla 32'],
+                badge: '',
+                image: './jean2.jpg',
+                description: 'Jean contemporáneo tiro alto con tono clásico versátil.'
+            },
+            {
+                id: 'j3',
+                category: 'casual-tops-jeans',
+                categoryName: 'Casual, Tops & Jeans',
+                name: 'Jean Denim Light',
+                price: 24.00,
+                sizes: ['Talla 26', 'Talla 28', 'Talla 30', 'Talla 32'],
+                badge: '',
+                image: './jean3.jpg',
+                description: 'Jean clásico en color azul medio de textura suave.'
+            },
+
+            // NIÑAS
+            {
+                id: 'k1',
+                category: 'kids',
+                categoryName: 'Niñas',
+                name: 'Vestido Infantil Floreado Blanco',
+                price: 25.00,
+                sizes: ['Talla 2', 'Talla 4', 'Talla 6', 'Talla 8', 'Talla 10'],
+                badge: 'Coqueta',
+                image: './kids1.jpg',
+                description: 'Vestido tierno con bordados florales y falda amplia de fiesta.'
+            },
+            {
+                id: 'k2',
+                category: 'kids',
+                categoryName: 'Niñas',
+                name: 'Vestido Celeste Fiesta Niña',
+                price: 25.00,
+                sizes: ['Talla 2', 'Talla 4', 'Talla 6', 'Talla 8', 'Talla 10'],
+                badge: '',
+                image: './kids2.jpg',
+                description: 'Hermoso vestido celeste con apliques florales y tul suave.'
+            },
+            {
+                id: 'k3',
+                category: 'kids',
+                categoryName: 'Niñas',
+                name: 'Vestido Princesa Azul Noche',
+                price: 28.00,
+                sizes: ['Talla 4', 'Talla 6', 'Talla 8', 'Talla 10', 'Talla 12'],
+                badge: 'Elegante',
+                image: './kids3.jpg',
+                description: 'Vestido de fiesta para niña en tono azul noche aterciopelado.'
+            },
+            {
+                id: 'k4',
+                category: 'kids',
+                categoryName: 'Niñas',
+                name: 'Vestido Encanto Rosa Pastel',
+                price: 26.00,
+                sizes: ['Talla 2', 'Talla 4', 'Talla 6', 'Talla 8'],
+                badge: '',
+                image: './kids4.jpg',
+                description: 'Vestido en delicado tono rosa con falda de tul y lazo encaje.'
+            },
+            {
+                id: 'k5',
+                category: 'kids',
+                categoryName: 'Niñas',
+                name: 'Conjunto Coqueta Rosa Infantil',
+                price: 22.00,
+                sizes: ['Talla 2', 'Talla 4', 'Talla 6', 'Talla 8'],
+                badge: 'Tendencia',
+                image: './kids5.jpg',
+                description: 'Conjunto de chaqueta y falda plisada rosa con acentos negros.'
+            },
+
+            // TRAJES DE BAÑO
+            {
+                id: 'tb1',
+                category: 'trajedebaños',
+                categoryName: 'Trajes de Baño',
+                name: 'Enterizo Malla & Transparencias',
+                price: 28.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Más Vendido',
+                image: './trajebaño1.jpg',
+                description: 'Enterizo estilizado con cortes de malla transparente en torso.'
+            },
+            {
+                id: 'tb2',
+                category: 'trajedebaños',
+                categoryName: 'Trajes de Baño',
+                name: 'Traje de Baño High-Waist Floral',
+                price: 26.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Tendencia',
+                image: './trajebaño2.jpg',
+                description: 'Diseño de tiro alto con top negro y panty floral botánico.'
+            },
+            {
+                id: 'tb3',
+                category: 'trajedebaños',
+                categoryName: 'Trajes de Baño',
+                name: 'Traje de Baño Menta Tropical',
+                price: 26.00,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Verano Chic',
+                image: './trajebaño3.jpg',
+                description: 'Conjunto talle alto verde menta con estampado tropical.'
+            },
+
+            // ACCESORIOS
+            {
+                id: 'a1',
+                category: 'accesorios',
+                categoryName: 'Bolsos & Joyas',
+                name: 'Mochila Chic Negra con Tachas',
+                price: 22.00,
+                sizes: ['Única'],
+                badge: 'Popular',
+                image: './bolso1.jpg',
+                description: 'Mochila urbana en piel sintética con apliques de tachas.'
+            },
+            {
+                id: 'a2',
+                category: 'accesorios',
+                categoryName: 'Bolsos & Joyas',
+                name: 'Set de Mochilas Pasteles',
+                price: 25.00,
+                sizes: ['Única'],
+                badge: '',
+                image: './bolso2.jpg',
+                description: 'Set de mochilas universitarias en tonos rosa y nude.'
+            },
+            {
+                id: 'a3',
+                category: 'accesorios',
+                categoryName: 'Bolsos & Joyas',
+                name: 'Cartera Crossbody Celeste',
+                price: 20.00,
+                sizes: ['Única'],
+                badge: 'Tendencia',
+                image: './cartera1.jpg',
+                description: 'Cartera de hombro azul celeste con correa estampada.'
+            },
+            {
+                id: 'a4',
+                category: 'accesorios',
+                categoryName: 'Bolsos & Joyas',
+                name: 'Cartera Elegante Blanca MK',
+                price: 28.00,
+                sizes: ['Única'],
+                badge: 'Elegante',
+                image: './cartera2.jpg',
+                description: 'Cartera estructurada blanca con herrajes dorados.'
+            },
+            {
+                id: 'a5',
+                category: 'accesorios',
+                categoryName: 'Bolsos & Joyas',
+                name: 'Set de Carteras Marinas Elegantes',
+                price: 30.00,
+                sizes: ['Única'],
+                badge: 'Combo Especial',
+                image: './cartera3.jpg',
+                description: 'Juego de cartera grande tote y cartera mediana en azul marino.'
+            },
+
+            // OFERTAS
+            {
+                id: 'o1',
+                category: 'ofertas',
+                categoryName: 'Ofertas Especiales',
+                name: 'Vestido Gala Noche Especial (Oferta)',
+                price: 39.99,
+                sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                badge: 'Descuento',
+                image: './foto-vestido-2.jpg',
+                description: 'Prenda de alta costura a precio especial de aniversario.'
+            }
+        ];
+
+        // 1 elemento de cada categoría para el carrusel principal
+        const featuredProducts = [
+            products.find(p => p.id === 'g1'),
+            products.find(p => p.id === 'c1'),
+            products.find(p => p.id === 'k1'),
+            products.find(p => p.id === 'tb1'),
+            products.find(p => p.id === 'a3'),
+            products.find(p => p.id === 'o1')
+        ].filter(Boolean);
+
+        let currentSlideIndex = 0;
+        let carouselInterval = null;
+        let cart = [];
+        let modalSelectedSize = null;
+
+        window.onload = function() {
+            renderCarousel();
+            renderCategoriesHome();
+            updateCartUI();
+            startAnniversaryCountdown();
+            startCarouselAutoPlay();
+        };
+
+        function handleLocalImageError(imgElement) {
+            if (!imgElement.dataset.triedState) {
+                imgElement.dataset.triedState = "1";
+                if (imgElement.src.endsWith('.jpg')) {
+                    imgElement.src = imgElement.src.replace(/\.jpg$/, '.png');
+                    return;
+                } else if (imgElement.src.endsWith('.png')) {
+                    imgElement.src = imgElement.src.replace(/\.png$/, '.jpeg');
+                    return;
+                }
+            } else if (imgElement.dataset.triedState === "1") {
+                imgElement.dataset.triedState = "2";
+                if (imgElement.src.endsWith('.jpeg')) {
+                    imgElement.src = imgElement.src.replace(/\.jpeg$/, '.webp');
+                    return;
+                }
+            }
+
+            imgElement.style.display = 'none';
+        }
+
+        function renderCarousel() {
+            const container = document.getElementById('carouselSlidesContainer');
+            const dotsContainer = document.getElementById('carouselIndicators');
+            
+            if (!container || !dotsContainer) return;
+
+            container.innerHTML = '';
+            dotsContainer.innerHTML = '';
+
+            featuredProducts.forEach((item, index) => {
+                const slide = document.createElement('div');
+                slide.className = `carousel-item absolute inset-0 transition-all duration-500 flex flex-col md:flex-row items-center p-4 md:p-6 gap-6 ${index === currentSlideIndex ? 'opacity-100 z-10 pointer-events-auto scale-100' : 'opacity-0 z-0 pointer-events-none scale-95'}`;
+                slide.id = `slide-item-${index}`;
+
+                slide.innerHTML = `
+                    <div class="w-full md:w-5/12 h-48 md:h-60 rounded-2xl overflow-hidden bg-stone-900 border border-rose-900/60 relative group shadow-lg shrink-0">
+                        <img src="${item.image}" alt="${item.name}" onerror="handleLocalImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-2 left-2 bg-[#D82C2C] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">
+                            ${item.categoryName}
+                        </span>
+                    </div>
+                    <div class="flex-1 space-y-3 text-left">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-amber-300 text-stone-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                Destacado
+                            </span>
+                            <span class="text-xs text-rose-300 font-bold">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <h3 class="font-serif-title font-bold text-xl md:text-2xl text-white leading-tight">${item.name}</h3>
+                        <p class="text-xs md:text-sm text-stone-300 leading-relaxed line-clamp-2">${item.description}</p>
+                        
+                        <div class="pt-1 flex flex-wrap items-center gap-3">
+                            <button onclick="selectCategory('${item.category}')" class="bg-[#D82C2C] hover:bg-rose-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center space-x-2 shadow-md transition-colors">
+                                <span>Ver Toda la Sección ${item.categoryName}</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                            <button onclick="openQuickView('${item.id}')" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs py-2.5 px-3 rounded-xl transition-colors">
+                                <i class="fa-solid fa-eye mr-1"></i>
+                                <span>Detalles</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all ${index === currentSlideIndex ? 'bg-[#D82C2C] w-6' : 'bg-white/40 hover:bg-white/70'}`;
+                dot.title = `Ir a ${item.categoryName}`;
+                dot.onclick = () => goToSlide(index);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderCarousel();
+            restartCarouselAutoPlay();
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % featuredProducts.length;
+            renderCarousel();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + featuredProducts.length) % featuredProducts.length;
+            renderCarousel();
+        }
+
+        function startCarouselAutoPlay() {
+            if (carouselInterval) clearInterval(carouselInterval);
+            carouselInterval = setInterval(() => {
+                nextSlide();
+            }, 3000);
+        }
+
+        function pauseCarousel() {
+            if (carouselInterval) clearInterval(carouselInterval);
+        }
+
+        function resumeCarousel() {
+            startCarouselAutoPlay();
+        }
+
+        function restartCarouselAutoPlay() {
+            pauseCarousel();
+            startCarouselAutoPlay();
+        }
+
+        function showHomeCategories() {
+            document.getElementById('categoriesHomeView').classList.remove('hidden');
+            document.getElementById('productCatalogueView').classList.add('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('bg-[#D82C2C]', 'text-white', 'font-bold');
+                tab.classList.add('text-stone-300', 'hover:bg-stone-800');
+            });
+            document.getElementById('tab-home').classList.add('bg-[#D82C2C]', 'text-white', 'font-bold');
+            document.getElementById('tab-home').classList.remove('text-stone-300');
+            
+            renderCategoriesHome();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCategoriesHome() {
+            const container = document.getElementById('categoriesGridContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            categories.forEach(cat => {
+                const catProductsCount = products.filter(p => p.category === cat.id).length;
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden hover:shadow-md transition-all group cursor-pointer flex flex-col justify-between hover:-translate-y-1';
+                card.onclick = () => selectCategory(cat.id);
+
+                card.innerHTML = `
+                    <div class="relative h-48 bg-stone-100 overflow-hidden">
+                        <img src="${cat.image}" alt="${cat.name}" onerror="handleLocalImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-white/95 text-stone-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">
+                            ${catProductsCount} Modelos
+                        </span>
+                        <div class="absolute bottom-3 left-3 right-3 text-white">
+                            <h3 class="font-serif-title font-bold text-lg leading-tight mb-0.5">${cat.name}</h3>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white flex items-center justify-between">
+                        <p class="text-xs text-stone-500 line-clamp-1 pr-2">${cat.subtitle}</p>
+                        <span class="text-[#D82C2C] font-bold text-xs flex items-center space-x-1 whitespace-nowrap group-hover:translate-x-1 transition-transform">
+                            <span>Ver colección</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectCategory(catId) {
+            const category = categories.find(c => c.id === catId);
+            if (!category) return;
+
+            document.getElementById('categoriesHomeView').classList.add('hidden');
+            document.getElementById('productCatalogueView').classList.remove('hidden');
+
+            document.getElementById('currentCategoryTitle').innerText = category.name;
+            document.getElementById('currentCategorySubtitle').innerText = category.subtitle;
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('bg-[#D82C2C]', 'text-white', 'font-bold');
+                tab.classList.add('text-stone-300', 'hover:bg-stone-800');
+            });
+            const activeTab = document.getElementById(`tab-${catId}`);
+            if (activeTab) {
+                activeTab.classList.add('bg-[#D82C2C]', 'text-white', 'font-bold');
+                activeTab.classList.remove('text-stone-300');
+            }
+
+            renderProducts(catId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderProducts(catId, filterQuery = '') {
+            const container = document.getElementById('productsGridContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            let filteredList = products.filter(p => p.category === catId);
+            if (filterQuery) {
+                const q = filterQuery.toLowerCase();
+                filteredList = filteredList.filter(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+            }
+
+            document.getElementById('productCountBadge').innerText = `${filteredList.length} Modelos`;
+
+            if (filteredList.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-8 rounded-2xl text-center space-y-2 border border-stone-200">
+                        <i class="fa-solid fa-shirt text-3xl text-stone-300"></i>
+                        <p class="text-sm font-semibold text-stone-700">No se encontraron productos en esta sección.</p>
+                        <button onclick="showHomeCategories()" class="text-xs text-[#D82C2C] underline font-medium">Volver a categorías</button>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredList.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow group';
+
+                const sizeOptionsHtml = prod.sizes.map((s, idx) => `<option value="${s}" ${idx === 0 ? 'selected' : ''}>${s}</option>`).join('');
+
+                const badgeHtml = prod.badge ? `
+                    <span class="absolute top-2 left-2 bg-[#D82C2C] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                        ${prod.badge}
+                    </span>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="relative h-64 bg-stone-100 overflow-hidden cursor-pointer" onclick="openQuickView('${prod.id}')">
+                        <img src="${prod.image}" alt="${prod.name}" onerror="handleLocalImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        ${badgeHtml}
+                        <div class="absolute top-2 right-2 bg-stone-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs">
+                            $${prod.price.toFixed(2)}
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <h3 class="font-bold text-stone-900 text-sm line-clamp-1">${prod.name}</h3>
+                            <p class="text-xs text-stone-500 line-clamp-2 mt-1">${prod.description}</p>
+                            
+                            <div class="mt-3 flex items-center justify-between bg-stone-50 p-2 rounded-xl border border-stone-200">
+                                <label for="size-select-${prod.id}" class="text-[11px] font-bold text-stone-700 flex items-center space-x-1">
+                                    <i class="fa-solid fa-ruler-vertical text-[#D82C2C]"></i>
+                                    <span>Talla:</span>
+                                </label>
+                                <select id="size-select-${prod.id}" class="bg-white border border-stone-300 text-stone-800 text-xs font-semibold rounded-lg px-2 py-1 focus:outline-none focus:border-[#D82C2C]">
+                                    ${sizeOptionsHtml}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex items-center space-x-2">
+                            <button onclick="addToCartFromCard('${prod.id}')" class="flex-1 bg-[#D82C2C] hover:bg-rose-700 text-white font-medium text-xs py-2.5 px-3 rounded-xl flex items-center justify-center space-x-1.5 shadow transition-colors">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Añadir a la bolsa</span>
+                            </button>
+                            <button onclick="openQuickView('${prod.id}')" class="bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs p-2.5 rounded-xl" title="Vista Rápida">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+                document.getElementById('categoriesHomeView').classList.add('hidden');
+                document.getElementById('productCatalogueView').classList.remove('hidden');
+
+                document.getElementById('currentCategoryTitle').innerText = `Resultados de Búsqueda`;
+                document.getElementById('currentCategorySubtitle').innerText = `Mostrando resultados para "${query}"`;
+
+                const container = document.getElementById('productsGridContainer');
+                container.innerHTML = '';
+
+                const q = query.toLowerCase();
+                const matched = products.filter(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+
+                document.getElementById('productCountBadge').innerText = `${matched.length} Coincidencias`;
+
+                if (matched.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-span-full bg-white p-8 rounded-2xl text-center space-y-2 border border-stone-200">
+                            <i class="fa-solid fa-magnifying-glass text-3xl text-stone-300"></i>
+                            <p class="text-sm font-semibold text-stone-700">No encontramos prendas con ese nombre.</p>
+                            <button onclick="showHomeCategories()" class="text-xs text-[#D82C2C] underline font-medium">Volver al catálogo principal</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                matched.forEach(prod => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow group';
+                    
+                    const sizeOptionsHtml = prod.sizes.map((s, idx) => `<option value="${s}" ${idx === 0 ? 'selected' : ''}>${s}</option>`).join('');
+
+                    card.innerHTML = `
+                        <div class="relative h-64 bg-stone-100 overflow-hidden cursor-pointer" onclick="openQuickView('${prod.id}')">
+                            <img src="${prod.image}" alt="${prod.name}" onerror="handleLocalImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-2 right-2 bg-stone-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                                $${prod.price.toFixed(2)}
+                            </div>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h3 class="font-bold text-stone-900 text-sm line-clamp-1">${prod.name}</h3>
+                                <p class="text-xs text-stone-500 line-clamp-2 mt-1">${prod.description}</p>
+                                
+                                <div class="mt-3 flex items-center justify-between bg-stone-50 p-2 rounded-xl border border-stone-200">
+                                    <label for="size-select-${prod.id}" class="text-[11px] font-bold text-stone-700 flex items-center space-x-1">
+                                        <i class="fa-solid fa-ruler-vertical text-[#D82C2C]"></i>
+                                        <span>Talla:</span>
+                                    </label>
+                                    <select id="size-select-${prod.id}" class="bg-white border border-stone-300 text-stone-800 text-xs font-semibold rounded-lg px-2 py-1 focus:outline-none focus:border-[#D82C2C]">
+                                        ${sizeOptionsHtml}
+                                    </select>
+                                </div>
+                            </div>
+                            <button onclick="addToCartFromCard('${prod.id}')" class="w-full bg-[#D82C2C] hover:bg-rose-700 text-white font-medium text-xs py-2.5 px-3 rounded-xl flex items-center justify-center space-x-1.5 shadow transition-colors">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Añadir a la bolsa</span>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+            } else {
+                clearBtn.classList.add('hidden');
+                showHomeCategories();
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleSearch();
+        }
+
+        function openQuickView(prodId) {
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+
+            modalSelectedSize = prod.sizes[0] || 'Única';
+
+            const modalContent = document.getElementById('quickViewModalContent');
+            modalContent.innerHTML = `
+                <div class="rounded-xl overflow-hidden bg-stone-100 h-64 md:h-full">
+                    <img src="${prod.image}" alt="${prod.name}" onerror="handleLocalImageError(this)" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D82C2C] bg-rose-50 px-2 py-0.5 rounded">
+                            Rubí.Shops Collection
+                        </span>
+                        <h3 class="font-serif-title font-bold text-xl text-stone-900 mt-1">${prod.name}</h3>
+                        <p class="font-extrabold text-xl text-[#D82C2C] mt-1">$${prod.price.toFixed(2)}</p>
+                        <p class="text-xs text-stone-600 mt-3 leading-relaxed">${prod.description}</p>
+                        
+                        <div class="mt-4">
+                            <label class="block text-xs font-bold text-stone-800 mb-2 flex items-center space-x-1">
+                                <i class="fa-solid fa-ruler-vertical text-[#D82C2C]"></i>
+                                <span>Selecciona tu Talla:</span>
+                            </label>
+                            <div class="flex flex-wrap gap-2" id="modalSizePillsContainer">
+                                ${prod.sizes.map((s, idx) => `
+                                    <button type="button" onclick="selectModalSize('${s}')" id="size-btn-${s}" class="size-pill-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all ${idx === 0 ? 'bg-[#D82C2C] text-white border-[#D82C2C] shadow' : 'bg-white text-stone-700 border-stone-300 hover:border-[#D82C2C]'}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="addToCartFromModal('${prod.id}')" class="w-full bg-[#D82C2C] hover:bg-rose-700 text-white font-bold py-3 rounded-xl flex items-center justify-center space-x-2 shadow transition-colors text-xs">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Agregar a la Bolsa de Compras</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('quickViewModal').classList.remove('hidden');
+            document.getElementById('quickViewModal').classList.add('flex');
+        }
+
+        function selectModalSize(size) {
+            modalSelectedSize = size;
+            document.querySelectorAll('.size-pill-btn').forEach(btn => {
+                btn.classList.remove('bg-[#D82C2C]', 'text-white', 'border-[#D82C2C]', 'shadow');
+                btn.classList.add('bg-white', 'text-stone-700', 'border-stone-300');
+            });
+            const activeBtn = document.getElementById(`size-btn-${size}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-[#D82C2C]', 'text-white', 'border-[#D82C2C]', 'shadow');
+                activeBtn.classList.remove('bg-white', 'text-stone-700', 'border-stone-300');
+            }
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+            document.getElementById('quickViewModal').classList.remove('flex');
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function addToCartFromCard(prodId) {
+            const sizeSelect = document.getElementById(`size-select-${prodId}`);
+            const selectedSize = sizeSelect ? sizeSelect.value : 'Única';
+            addToCart(prodId, selectedSize);
+        }
+
+        function addToCartFromModal(prodId) {
+            const size = modalSelectedSize || 'Única';
+            addToCart(prodId, size);
+            closeQuickView();
+        }
+
+        function addToCart(prodId, chosenSize) {
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+
+            const cartKey = `${prodId}-${chosenSize}`;
+            const existing = cart.find(item => item.cartKey === cartKey);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...prod, cartKey: cartKey, chosenSize: chosenSize, quantity: 1 });
+            }
+
+            updateCartUI();
+            
+            const badge = document.getElementById('cartBadge');
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const totalEl = document.getElementById('cartTotalAmount');
+
+            if (!container || !badge || !totalEl) return;
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            badge.innerText = totalItems;
+            totalEl.innerText = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <i class="fa-solid fa-bag-shopping text-4xl text-stone-300"></i>
+                        <p class="text-xs text-stone-500 font-medium">Tu bolsa de compras está vacía.</p>
+                        <p class="text-[11px] text-stone-400">Selecciona alguna categoría para agregar prendas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex items-center justify-between bg-stone-50 p-2.5 rounded-xl border border-stone-200';
+                itemEl.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <img src="${item.image}" alt="${item.name}" onerror="handleLocalImageError(this)" class="w-12 h-12 rounded-lg object-cover">
+                        <div>
+                            <h4 class="font-bold text-xs text-stone-800 line-clamp-1">${item.name}</h4>
+                            <div class="flex items-center space-x-2 mt-0.5">
+                                <span class="bg-rose-100 text-[#D82C2C] text-[10px] font-bold px-1.5 py-0.2 rounded border border-rose-200">Talla: ${item.chosenSize}</span>
+                                <span class="text-[11px] text-[#D82C2C] font-semibold">$${item.price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="changeQuantity('${item.cartKey}', -1)" class="w-6 h-6 bg-white border border-stone-300 rounded text-xs flex items-center justify-center text-stone-600 hover:bg-stone-100">-</button>
+                        <span class="text-xs font-bold text-stone-800">${item.quantity}</span>
+                        <button onclick="changeQuantity('${item.cartKey}', 1)" class="w-6 h-6 bg-white border border-stone-300 rounded text-xs flex items-center justify-center text-stone-600 hover:bg-stone-100">+</button>
+                    </div>
+                `;
+                container.appendChild(itemEl);
+            });
+        }
+
+        function changeQuantity(cartKey, delta) {
+            const index = cart.findIndex(item => item.cartKey === cartKey);
+            if (index !== -1) {
+                cart[index].quantity += delta;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function startAnniversaryCountdown() {
+            let seconds = 19, minutes = 42, hours = 8, days = 12;
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        if (hours < 0) {
+                            hours = 23;
+                            days--;
+                        }
+                    }
+                }
+                const secEl = document.getElementById('timer-secs');
+                const minEl = document.getElementById('timer-mins');
+                const hrEl = document.getElementById('timer-hours');
+                const dayEl = document.getElementById('timer-days');
+
+                if (secEl) secEl.innerText = String(seconds).padStart(2, '0');
+                if (minEl) minEl.innerText = String(minutes).padStart(2, '0');
+                if (hrEl) hrEl.innerText = String(hours).padStart(2, '0');
+                if (dayEl) dayEl.innerText = String(days).padStart(2, '0');
+            }, 1000);
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                return;
+            }
+
+            let message = 'Hola Rubí.Shops. Quiero consultar disponibilidad para realizar la siguiente compra:\n\n';
+            cart.forEach(item => {
+                message += `- ${item.name} (Talla: ${item.chosenSize}, Cantidad: ${item.quantity}) - $${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\nTotal estimado: $${total.toFixed(2)}\n\nTienen disponibilidad en la tienda física de C.C. Gran Bazar?`;
+
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/584246295209?text=${encoded}`, '_blank');
+        }       
+    </script>
+</body>
+</html>
